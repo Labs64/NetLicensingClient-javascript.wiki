@@ -60,62 +60,50 @@ NetLicensing.ProductService.get(context, 'PRODUCT_NUMBER')
     })
 ```
 
+### List products
 ```javascript
+NetLicensing.ProductService.list(context)
+    //ProductService.list returns promise with array products entities
+    .then(function (products) {
+        var length = products.length;
+        for (var i = 0; i < length; i++) {
+            console.log(products[i].getProperties());
+        }
+    })
 ```
 
+### Product update
 ```javascript
+NetLicensing.ProductService.update(context, 'PRODUCT_NUMBER', productForUpdate)
+    //ProductService.update return promise with updated product entity
+    .then(function (product) {
+        console.log(product.getProperties());
+    })
 ```
 
+### Validate licensee
 ```javascript
+var validationParameters = new NetLicensing.ValidationParameters()
+    .setLicenseeSecret('LICENSEE_SECRET')
+    .setLicenseeName('LICENSEE_NAME')
+    .setProductNumber('PRODUCT_NUMBER');
+
+NetLicensing.LicenseeService.validate(context, 'LICENSEE_NUMBER', validationParameters)
+    .then(function (validationResult) {
+        console.log(validationResult.getValidators());
+    })
 ```
 
+### Create shop token
 ```javascript
-```
+var token = new NetLicensing.Token()
+    .setTokenType(NetLicensing.Token.TOKEN_TYPE_SHOP)
+    .setLicenseeNumber('LICENSEE_NUMBER');
 
-```javascript
-```
-
-```javascript
-```
-
-```javascript
-```
-
-```javascript
-```
-
-```javascript
-```
-
-```javascript
-```
-
-```javascript
-```
-
-```javascript
-```
-
-```javascript
-```
-
-```javascript
-```
-
-```javascript
-```
-
-```javascript
-```
-
-```javascript
-```
-
-```javascript
-```
-
-```javascript
-```
-
-```javascript
+NetLicensing.TokenService.create(context, token)
+    //return promise with created token
+    .then(function (token) {
+        console.log(token.getProperties());
+        console.log('Shop URL:' + token.getShopURL());
+    });
 ```
