@@ -13,7 +13,7 @@ var client = require('netlicensing-client');
 var context = new client.Context()
     .setUsername('YOUR_NETLICENSING_USERNAME')
     .setPassword('YOUR_NETLICENSING_PASSWORD');
-
+// ... or ...
 //create api auth context
 var context = new NetLicensing.Context()
     .setApiKey("YOUR_NETLICENSING_API_KEY")
@@ -33,4 +33,83 @@ client.LicenseeService
             // validation result = false
         }
     });
+```
+
+```javascript
+// create product
+var product = new NetLicensing.Product()
+    .setNumber('PRODUCT_NUMBER')
+    .setName('PRODUCT_NAME')
+    .setVersion('PRODUCT_VERSION')
+    .setActive(true); //boolean value true|false
+
+// send request using NetLicensing RESTful API
+NetLicensing.ProductService.create(context, product)
+    //ProductService.create returns promise with product entity
+    .then(function (product) {
+        console.log(product.getProperties());
+    })
+```
+
+```javascript
+```
+
+```javascript
+```
+
+```javascript
+```
+
+```javascript
+```
+
+```javascript
+```
+
+```javascript
+```
+
+```javascript
+```
+
+```javascript
+```
+
+```javascript
+```
+
+```javascript
+```
+
+```javascript
+```
+
+```javascript
+```
+
+```javascript
+```
+
+```javascript
+```
+
+```javascript
+```
+
+```javascript
+```
+
+```javascript
+```
+
+```javascript
+```
+
+```javascript
+```
+
+```javascript
+```
+
+```javascript
 ```
