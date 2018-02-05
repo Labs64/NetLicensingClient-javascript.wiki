@@ -6,12 +6,18 @@ Please find below some examples, how to use this library.
 
 ## How to use the library with node.js
 
-```
+```javascript
 var client = require('netlicensing-client');
 
+//create basic auth context
 var context = new client.Context()
-    .setUsername('your username')
-    .setPassword('your password');
+    .setUsername('YOUR_NETLICENSING_USERNAME')
+    .setPassword('YOUR_NETLICENSING_PASSWORD');
+
+//create api auth context
+var context = new NetLicensing.Context()
+    .setApiKey("YOUR_NETLICENSING_API_KEY")
+    .setSecurityMode(NetLicensing.Context.APIKEY_IDENTIFICATION);
 
 var licenseeNumber = 'your licensee number';
 var productModule = 'your product module';
