@@ -35,8 +35,8 @@ client.LicenseeService
     });
 ```
 
+### Create product
 ```javascript
-// create product
 var product = new NetLicensing.Product()
     .setNumber('PRODUCT_NUMBER')
     .setName('PRODUCT_NAME')
@@ -51,7 +51,13 @@ NetLicensing.ProductService.create(context, product)
     })
 ```
 
+### Get product
 ```javascript
+NetLicensing.ProductService.get(context, 'PRODUCT_NUMBER')
+    //ProductService.get returns promise with product entity
+    .then(function (product) {
+        console.log(product.getProperties());
+    })
 ```
 
 ```javascript
