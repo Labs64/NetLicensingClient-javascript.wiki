@@ -9,30 +9,26 @@ Please find below some examples, how to use this library.
 ```javascript
 var client = require('netlicensing-client');
 
-//create basic auth context
+//create Basic Auth context
 var context = new client.Context()
     .setUsername('YOUR_NETLICENSING_USERNAME')
-    .setPassword('YOUR_NETLICENSING_PASSWORD');
+    .setPassword('YOUR_NETLICENSING_PASSWORD')
+    .context.setSecurityMode(NetLicensing.Constants.BASIC_AUTHENTICATION);
 // ... or ...
-//create api auth context
+//create APIKey auth context
 var context = new NetLicensing.Context()
     .setApiKey("YOUR_NETLICENSING_API_KEY")
     .setSecurityMode(NetLicensing.Context.APIKEY_IDENTIFICATION);
 
-var licenseeNumber = 'your licensee number';
-var productModule = 'your product module';
+var validationParameters = new NetLicensing.ValidationParameters()
+    .setLicenseeSecret('LICENSEE_SECRET')  // optional
+    .setLicenseeName('LICENSEE_NAME')  // optional
+    .setProductNumber('PRODUCT_NUMBER');  // optional
 
-var validationParameters = new client.ValidationParameters();
-
-client.LicenseeService
-    .validate(context, licenseeNumber, validationParameters)
+NetLicensing.LicenseeService.validate(context, 'LICENSEE_NUMBER', validationParameters)
     .then(function (validationResult) {
-        if (validationResult.getValidators()[productModule].valid) {
-            // validation result = true
-        } else {
-            // validation result = false
-        }
-    });
+        console.log(validationResult.getValidators());
+    })
 ```
 
 ### Create product
