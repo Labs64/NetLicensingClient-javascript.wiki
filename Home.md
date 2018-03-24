@@ -1,11 +1,10 @@
-![NetLicensing JavaScript Client](https://netlicensing.io/img/netlicensing-stage-banner-01.png)
-
-Welcome to the NetLicensingClient-javascript Wiki!
+Welcome to the NetLicensingClient JavaScript Wiki!
 
 Please find below some examples, how to use this library.
 
 ## How to use the library with node.js
 
+### Create authentication context for NetLicensing [NetLicesning API](https://www.labs64.de/confluence/x/pwCo)
 ```javascript
 var client = require('netlicensing-client');
 
