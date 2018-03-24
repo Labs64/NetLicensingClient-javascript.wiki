@@ -4,7 +4,7 @@ Please find below some examples, how to use this library.
 
 ## How to use the library with node.js
 
-### Create authentication context for NetLicensing [NetLicesning API](https://www.labs64.de/confluence/x/pwCo)
+### Create authentication context for the NetLicensing [RESTful API](https://www.labs64.de/confluence/x/pwCo)
 ```javascript
 var client = require('netlicensing-client');
 
