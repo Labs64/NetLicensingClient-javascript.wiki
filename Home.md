@@ -12,7 +12,7 @@ var client = require('netlicensing-client');
 var context = new client.Context()
     .setUsername('YOUR_NETLICENSING_USERNAME')
     .setPassword('YOUR_NETLICENSING_PASSWORD')
-    .context.setSecurityMode(NetLicensing.Constants.BASIC_AUTHENTICATION);
+    .setSecurityMode(NetLicensing.Constants.BASIC_AUTHENTICATION);
 // ... or ...
 //create APIKey auth context
 var context = new NetLicensing.Context()
