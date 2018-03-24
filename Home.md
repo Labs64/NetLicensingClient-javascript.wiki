@@ -20,6 +20,7 @@ var context = new NetLicensing.Context()
     .setApiKey("YOUR_NETLICENSING_API_KEY")
     .setSecurityMode(NetLicensing.Context.APIKEY_IDENTIFICATION);
 
+//use NetLicensing RESTful API - https://www.labs64.de/confluence/x/pwCo
 var validationParameters = new NetLicensing.ValidationParameters()
     .setLicenseeSecret('LICENSEE_SECRET')  // optional
     .setLicenseeName('LICENSEE_NAME')  // optional
